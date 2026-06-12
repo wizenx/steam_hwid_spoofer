@@ -38,6 +38,8 @@ bool install_hook(LPVOID target, LPVOID detour, LPVOID* original, const char* su
     if (MH_CreateHook(target, detour, original) != MH_OK)
     {
         utils::logdbg("[-] failed to create hook: %s", error_message);
+        MessageBoxA(nullptr, "failed to create hook for spoof. data can be exposed", "Error", MB_OK | MB_ICONERROR);
+        ExitProcess(1);
         return false;
     }
 
@@ -184,6 +186,8 @@ void setup_tier0_hooks(HMODULE tier0_handle)
     LPVOID local_hostname_target = reinterpret_cast<LPVOID>(
         GetProcAddress(tier0_handle, "GetLocalHostname")
         );
+
+    utils::logdbg("[*] GetLocalHostname addr: %p", local_hostname_target);
 
     install_hook(
         local_hostname_target,
