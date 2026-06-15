@@ -270,6 +270,32 @@ bool hooks::init( )
     if (status >= 0)
     {
         utils::logdbg("[+] LdrRegisterDllNotification success!");
+
+
+        if (HMODULE tier0 = GetModuleHandleW(L"tier0_s64.dll"))
+        {
+            if (!tier0_hooks_placed)
+            {
+                tier0_hooks_placed = true;
+                CreateThread(nullptr, 0, [](LPVOID lpParam) -> DWORD {
+                    setup_tier0_hooks(static_cast<HMODULE>(lpParam));
+                    return 0;
+                    }, tier0, 0, nullptr);
+            }
+        }
+
+        if (HMODULE steamclient = GetModuleHandleW(L"steamclient64.dll"))
+        {
+            if (!steam_hooks_placed)
+            {
+                steam_hooks_placed = true;
+                CreateThread(nullptr, 0, [](LPVOID lpParam) -> DWORD {
+                    setup_steam_hooks(static_cast<HMODULE>(lpParam));
+                    return 0;
+                    }, steamclient, 0, nullptr);
+            }
+        }
+
         return true;
     }
 
