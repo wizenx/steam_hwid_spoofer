@@ -20,4 +20,6 @@ struct session_profile {
     std::string storage_ssd_size;
     int         storage_hdds    = 0;
     std::string storage_hdd_size;
+    std::string sound_card;
+    std::string display_model;
 };

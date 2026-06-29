@@ -218,9 +218,10 @@ static DXGI_GetDesc_fn       orig_DXGI_GetDesc        = nullptr;
 static DXGI_GetDesc1_fn      orig_DXGI_GetDesc1       = nullptr;
 static GetSystemMetrics_fn   orig_GetSystemMetrics    = nullptr;
 
-static bool   g_dxgi_patched         = false;
-static void** g_dxgi_enum_vtbls[4]  = {};
-static int    g_dxgi_enum_vtbl_n    = 0;
+static bool        g_dxgi_patched         = false;
+static void**      g_dxgi_enum_vtbls[4]  = {};
+static int         g_dxgi_enum_vtbl_n    = 0;
+static std::mutex  g_dxgi_mtx;
 
 static HRESULT __stdcall hooked_DXGI_GetDesc(void* self, k_DXGI_ADAPTER_DESC* pDesc) {
     HRESULT hr = orig_DXGI_GetDesc(self, pDesc);
@@ -228,9 +229,9 @@ static HRESULT __stdcall hooked_DXGI_GetDesc(void* self, k_DXGI_ADAPTER_DESC* pD
         std::wstring wn = s_to_wstr(session.gpu_name);
         wcsncpy_s(pDesc->Description, 128, wn.c_str(), _TRUNCATE);
         if (!session.gpu_vendor_id.empty())
-            pDesc->VendorId = static_cast<UINT>(std::stoul(session.gpu_vendor_id, nullptr, 16));
+            try { pDesc->VendorId = static_cast<UINT>(std::stoul(session.gpu_vendor_id, nullptr, 16)); } catch (...) {}
         if (!session.gpu_device_id.empty())
-            pDesc->DeviceId = static_cast<UINT>(std::stoul(session.gpu_device_id, nullptr, 16));
+            try { pDesc->DeviceId = static_cast<UINT>(std::stoul(session.gpu_device_id, nullptr, 16)); } catch (...) {}
         pDesc->DedicatedVideoMemory =
             static_cast<SIZE_T>(session.gpu_vram_mb) * 1024ULL * 1024ULL;
         utils::logdbg("[*] dxgi GetDesc: %s VEN=%04X DEV=%04X VRAM=%lluMB",
@@ -246,9 +247,9 @@ static HRESULT __stdcall hooked_DXGI_GetDesc1(void* self, k_DXGI_ADAPTER_DESC1* 
         std::wstring wn = s_to_wstr(session.gpu_name);
         wcsncpy_s(pDesc->Description, 128, wn.c_str(), _TRUNCATE);
         if (!session.gpu_vendor_id.empty())
-            pDesc->VendorId = static_cast<UINT>(std::stoul(session.gpu_vendor_id, nullptr, 16));
+            try { pDesc->VendorId = static_cast<UINT>(std::stoul(session.gpu_vendor_id, nullptr, 16)); } catch (...) {}
         if (!session.gpu_device_id.empty())
-            pDesc->DeviceId = static_cast<UINT>(std::stoul(session.gpu_device_id, nullptr, 16));
+            try { pDesc->DeviceId = static_cast<UINT>(std::stoul(session.gpu_device_id, nullptr, 16)); } catch (...) {}
         pDesc->DedicatedVideoMemory =
             static_cast<SIZE_T>(session.gpu_vram_mb) * 1024ULL * 1024ULL;
         utils::logdbg("[*] dxgi GetDesc1: %s", session.gpu_name.c_str());
@@ -268,41 +269,47 @@ static HRESULT __stdcall hooked_DXGI_EnumAdapters1(void* self, UINT idx, void** 
 
 static void patch_dxgi_factory(void* factory) {
     if (!factory) return;
-
-    // Patch EnumAdapters/EnumAdapters1 for THIS factory's vtable (IDXGIFactory, Factory1, Factory2
-    // each have their own vtable pointer even though they inherit the same method).
     auto** vtbl = *reinterpret_cast<void***>(factory);
-    bool enum_already = false;
-    for (int i = 0; i < g_dxgi_enum_vtbl_n; i++)
-        if (g_dxgi_enum_vtbls[i] == vtbl) { enum_already = true; break; }
-    if (!enum_already) {
-        if (g_dxgi_enum_vtbl_n < 4)
-            g_dxgi_enum_vtbls[g_dxgi_enum_vtbl_n++] = vtbl;
-        orig_DXGI_EnumAdapters = reinterpret_cast<DXGI_EnumAdapters_fn>(
-            vtable_swap(factory, VTIDX_DXGI_EnumAdapters,
-                        reinterpret_cast<void*>(&hooked_DXGI_EnumAdapters)));
-        orig_DXGI_EnumAdapters1 = reinterpret_cast<DXGI_EnumAdapters_fn>(
-            vtable_swap(factory, VTIDX_DXGI_EnumAdapters1,
-                        reinterpret_cast<void*>(&hooked_DXGI_EnumAdapters1)));
-        utils::logdbg("[+] DXGI adapter enum limited (vtbl=%p)", static_cast<void*>(vtbl));
+
+    bool patched_enum = false;
+    bool patched_desc = false;
+    DXGI_EnumAdapters_fn local_enum = nullptr;
+    {
+        std::lock_guard<std::mutex> lk(g_dxgi_mtx);
+        bool enum_already = false;
+        for (int i = 0; i < g_dxgi_enum_vtbl_n; i++)
+            if (g_dxgi_enum_vtbls[i] == vtbl) { enum_already = true; break; }
+        if (!enum_already) {
+            if (g_dxgi_enum_vtbl_n < 4)
+                g_dxgi_enum_vtbls[g_dxgi_enum_vtbl_n++] = vtbl;
+            orig_DXGI_EnumAdapters = reinterpret_cast<DXGI_EnumAdapters_fn>(
+                vtable_swap(factory, VTIDX_DXGI_EnumAdapters,
+                            reinterpret_cast<void*>(&hooked_DXGI_EnumAdapters)));
+            orig_DXGI_EnumAdapters1 = reinterpret_cast<DXGI_EnumAdapters_fn>(
+                vtable_swap(factory, VTIDX_DXGI_EnumAdapters1,
+                            reinterpret_cast<void*>(&hooked_DXGI_EnumAdapters1)));
+            patched_enum = true;
+        }
+        if (!g_dxgi_patched) {
+            g_dxgi_patched = true;
+            patched_desc   = true;
+        }
+        local_enum = orig_DXGI_EnumAdapters;
     }
 
-    // Patch adapter GetDesc/GetDesc1 only once (all adapter objects share the same vtable)
-    if (g_dxgi_patched) return;
+    if (patched_enum)
+        utils::logdbg("[+] DXGI adapter enum limited (vtbl=%p)", static_cast<void*>(vtbl));
 
-    auto raw_EnumAdapters = reinterpret_cast<DXGI_EnumAdapters_fn>(vtbl[VTIDX_DXGI_EnumAdapters]);
+    if (!patched_desc || !local_enum) return;
+
     void* adapter = nullptr;
-    if (FAILED(raw_EnumAdapters(factory, 0, &adapter)) || !adapter) return;
+    if (FAILED(local_enum(factory, 0, &adapter)) || !adapter) return;
 
-    g_dxgi_patched = true;
     orig_DXGI_GetDesc = reinterpret_cast<DXGI_GetDesc_fn>(
         vtable_swap(adapter, VTIDX_DXGI_GetDesc,  reinterpret_cast<void*>(&hooked_DXGI_GetDesc)));
     orig_DXGI_GetDesc1 = reinterpret_cast<DXGI_GetDesc1_fn>(
         vtable_swap(adapter, VTIDX_DXGI_GetDesc1, reinterpret_cast<void*>(&hooked_DXGI_GetDesc1)));
-
-    // Release adapter (vtbl[2] = Release)
     reinterpret_cast<ULONG(__stdcall*)(void*)>((*reinterpret_cast<void***>(adapter))[2])(adapter);
-
     utils::logdbg("[+] DXGI GetDesc/GetDesc1 patched");
 }
 
@@ -392,8 +399,9 @@ using CoCreateInstance_fn     = HRESULT(WINAPI*)(REFCLSID, LPUNKNOWN, DWORD, REF
 using ConnectServer_fn        = HRESULT(__stdcall*)(IWbemLocator*, BSTR, BSTR, BSTR, BSTR, LONG, BSTR, IWbemContext*, IWbemServices**);
 using ExecQuery_fn            = HRESULT(__stdcall*)(IWbemServices*, BSTR, BSTR, LONG, IWbemContext*, IEnumWbemClassObject**);
 using Enum_Next_fn            = HRESULT(__stdcall*)(IEnumWbemClassObject*, LONG, ULONG, IWbemClassObject**, ULONG*);
-using EnumDisplaySettingsW_fn   = BOOL(WINAPI*)(LPCWSTR, DWORD, DEVMODEW*);
-using EnumDisplaySettingsExW_fn = BOOL(WINAPI*)(LPCWSTR, DWORD, DEVMODEW*, DWORD);
+using EnumDisplaySettingsW_fn    = BOOL(WINAPI*)(LPCWSTR, DWORD, DEVMODEW*);
+using EnumDisplaySettingsExW_fn  = BOOL(WINAPI*)(LPCWSTR, DWORD, DEVMODEW*, DWORD);
+using EnumDisplayDevicesW_fn     = BOOL(WINAPI*)(LPCWSTR, DWORD, PDISPLAY_DEVICEW, DWORD);
 using GlobalMemoryStatusEx_fn   = BOOL(WINAPI*)(LPMEMORYSTATUSEX);
 using GetDeviceCaps_fn          = int(WINAPI*)(HDC, int);
 
@@ -401,13 +409,15 @@ static CoCreateInstance_fn      orig_CoCreateInstance     = nullptr;
 static ConnectServer_fn         orig_ConnectServer        = nullptr;
 static ExecQuery_fn             orig_ExecQuery            = nullptr;
 static Enum_Next_fn             orig_Enum_Next            = nullptr;
-static EnumDisplaySettingsW_fn  orig_EnumDisplaySettings  = nullptr;
+static EnumDisplaySettingsW_fn   orig_EnumDisplaySettings   = nullptr;
 static EnumDisplaySettingsExW_fn orig_EnumDisplaySettingsEx = nullptr;
+static EnumDisplayDevicesW_fn    orig_EnumDisplayDevicesW   = nullptr;
 static GlobalMemoryStatusEx_fn  orig_GlobalMemoryStatusEx = nullptr;
 static GetDeviceCaps_fn         orig_GetDeviceCaps        = nullptr;
 
-static bool g_wmi_services_patched = false;
-static bool g_wmi_enum_patched     = false;
+static bool   g_wmi_services_patched      = false;
+static void** g_wmi_enum_vtbls[8]        = {};
+static int    g_wmi_enum_vtbl_n          = 0;
 
 static std::mutex              g_wmi_mtx;
 static std::map<void*, std::wstring> g_enum_queries;  // enumerator ptr -> WQL query string
@@ -492,8 +502,11 @@ static HRESULT __stdcall hooked_Enum_Next(IEnumWbemClassObject* self, LONG lTime
             wmi_put_str(obj, L"Name",        s_to_wstr(session.gpu_name));
             wmi_put_str(obj, L"Caption",     s_to_wstr(session.gpu_name));
             wmi_put_str(obj, L"Description", s_to_wstr(session.gpu_name));
-            wmi_put_u32(obj, L"AdapterRAM",
-                static_cast<DWORD>(static_cast<uint64_t>(session.gpu_vram_mb) * 1024ULL * 1024ULL));
+            {
+                uint64_t vram_bytes = static_cast<uint64_t>(session.gpu_vram_mb) * 1024ULL * 1024ULL;
+                wmi_put_u32(obj, L"AdapterRAM",
+                    vram_bytes > 0xFFFFFFFFULL ? 0xFFFFFFFFu : static_cast<DWORD>(vram_bytes));
+            }
             // build PNPDeviceID: PCI\VEN_10DE&DEV_2484&SUBSYS_00000000&REV_A1
             auto strip_0x_upper = [](const std::string& s) {
                 std::string h = (s.size() > 2 && (s[1] == 'x' || s[1] == 'X')) ? s.substr(2) : s;
@@ -508,9 +521,25 @@ static HRESULT __stdcall hooked_Enum_Next(IEnumWbemClassObject* self, LONG lTime
         }
         else if (ql.find(L"win32_physicalmemory") != std::wstring::npos) {
             // Capacity is per-stick; WMI uint64 is stored as a BSTR decimal string
-            uint64_t cap = static_cast<uint64_t>(session.ram_mb / 2) * 1024ULL * 1024ULL;
+            uint64_t cap = (static_cast<uint64_t>(session.ram_mb) * 1024ULL * 1024ULL) / *puReturned;
             wmi_put_str(obj, L"Capacity", std::to_wstring(cap));
             utils::logdbg("[*] wmi ram stick: %lluMB", static_cast<unsigned long long>(cap >> 20));
+        }
+        else if (ql.find(L"win32_sounddevice") != std::wstring::npos) {
+            if (!session.sound_card.empty()) {
+                wmi_put_str(obj, L"Name",        s_to_wstr(session.sound_card));
+                wmi_put_str(obj, L"Caption",     s_to_wstr(session.sound_card));
+                wmi_put_str(obj, L"Description", s_to_wstr(session.sound_card));
+                utils::logdbg("[*] wmi sound: %s", session.sound_card.c_str());
+            }
+        }
+        else if (ql.find(L"win32_desktopmonitor") != std::wstring::npos) {
+            if (!session.display_model.empty()) {
+                wmi_put_str(obj, L"Name",        s_to_wstr(session.display_model));
+                wmi_put_str(obj, L"Caption",     s_to_wstr(session.display_model));
+                wmi_put_str(obj, L"Description", s_to_wstr(session.display_model));
+                utils::logdbg("[*] wmi monitor: %s", session.display_model.c_str());
+            }
         }
         else if (ql.find(L"win32_diskdrive") != std::wstring::npos) {
             ULONG disk_idx = obj_start + i;
@@ -549,21 +578,31 @@ static HRESULT __stdcall hooked_ExecQuery(IWbemServices* self, BSTR strQueryLang
     HRESULT hr = orig_ExecQuery(self, strQueryLanguage, strQuery, lFlags, pCtx, ppEnum);
     if (FAILED(hr) || !ppEnum || !*ppEnum) return hr;
 
-    if (!g_wmi_enum_patched) {
-        g_wmi_enum_patched = true;
-        orig_Enum_Next = reinterpret_cast<Enum_Next_fn>(
-            vtable_swap(*ppEnum, VTIDX_ENUM_Next, reinterpret_cast<void*>(&hooked_Enum_Next)));
-        utils::logdbg("[+] IEnumWbemClassObject::Next patched");
+    bool new_vtbl = false;
+    {
+        std::lock_guard<std::mutex> lk(g_wmi_mtx);
+        auto** vtbl = *reinterpret_cast<void***>(*ppEnum);
+        bool already = false;
+        for (int i = 0; i < g_wmi_enum_vtbl_n; i++)
+            if (g_wmi_enum_vtbls[i] == vtbl) { already = true; break; }
+        if (!already) {
+            if (g_wmi_enum_vtbl_n < 8)
+                g_wmi_enum_vtbls[g_wmi_enum_vtbl_n++] = vtbl;
+            orig_Enum_Next = reinterpret_cast<Enum_Next_fn>(
+                vtable_swap(*ppEnum, VTIDX_ENUM_Next, reinterpret_cast<void*>(&hooked_Enum_Next)));
+            new_vtbl = true;
+        }
+        if (strQuery) {
+            g_enum_queries[*ppEnum] = std::wstring(strQuery);
+            g_enum_obj_idx[*ppEnum] = 0;
+        }
     }
-
+    if (new_vtbl)
+        utils::logdbg("[+] IEnumWbemClassObject::Next patched");
     if (strQuery) {
         std::wstring wq(strQuery);
-        // log every WMI query for diagnostics
         std::string nq(wq.begin(), wq.end());
         utils::logdbg("[?] wmi: %s", nq.c_str());
-        std::lock_guard<std::mutex> lk(g_wmi_mtx);
-        g_enum_queries[*ppEnum] = wq;
-        g_enum_obj_idx[*ppEnum] = 0; // reset per-enumerator index (ptr may be reused after Release)
     }
     return hr;
 }
@@ -575,13 +614,19 @@ static HRESULT __stdcall hooked_ConnectServer(IWbemLocator* self, BSTR net, BSTR
     HRESULT hr = orig_ConnectServer(self, net, user, pwd, locale, flags, authority, pCtx, ppNamespace);
     if (FAILED(hr) || !ppNamespace || !*ppNamespace) return hr;
 
-    if (!g_wmi_services_patched) {
-        g_wmi_services_patched = true;
-        orig_ExecQuery = reinterpret_cast<ExecQuery_fn>(
-            vtable_swap(*ppNamespace, VTIDX_SERVICES_ExecQuery,
-                        reinterpret_cast<void*>(&hooked_ExecQuery)));
-        utils::logdbg("[+] IWbemServices::ExecQuery patched");
+    bool patched_services = false;
+    {
+        std::lock_guard<std::mutex> lk(g_wmi_mtx);
+        if (!g_wmi_services_patched) {
+            g_wmi_services_patched = true;
+            orig_ExecQuery = reinterpret_cast<ExecQuery_fn>(
+                vtable_swap(*ppNamespace, VTIDX_SERVICES_ExecQuery,
+                            reinterpret_cast<void*>(&hooked_ExecQuery)));
+            patched_services = true;
+        }
     }
+    if (patched_services)
+        utils::logdbg("[+] IWbemServices::ExecQuery patched");
     return hr;
 }
 
@@ -624,6 +669,22 @@ static BOOL WINAPI hooked_EnumDisplaySettingsExW(LPCWSTR lpDevice, DWORD iModeNu
     if (ok && lpDevMode && session.monitor_width > 0
         && (iModeNum == ENUM_CURRENT_SETTINGS || iModeNum == ENUM_REGISTRY_SETTINGS)) {
         apply_display_mode(lpDevMode);
+    }
+    return ok;
+}
+
+static BOOL WINAPI hooked_EnumDisplayDevicesW(LPCWSTR lpDevice, DWORD iDevNum,
+    PDISPLAY_DEVICEW lpDisplayDevice, DWORD dwFlags)
+{
+    BOOL ok = orig_EnumDisplayDevicesW(lpDevice, iDevNum, lpDisplayDevice, dwFlags);
+    if (ok && lpDisplayDevice && lpDevice && !session.display_model.empty()) {
+        std::wstring devid(lpDisplayDevice->DeviceID);
+        if (devid.find(L"MONITOR\\") != std::wstring::npos ||
+            devid.find(L"DISPLAY\\") != std::wstring::npos) {
+            std::wstring wm = s_to_wstr(session.display_model);
+            wcsncpy_s(lpDisplayDevice->DeviceString, 128, wm.c_str(), _TRUNCATE);
+            utils::logdbg("[*] EnumDisplayDevicesW monitor: %s", session.display_model.c_str());
+        }
     }
     return ok;
 }
@@ -773,6 +834,10 @@ static void setup_system_hooks() {
             reinterpret_cast<LPVOID>(&hooked_GetSystemMetrics),
             reinterpret_cast<LPVOID*>(&orig_GetSystemMetrics),
             "GetSystemMetrics hook installed.", "could not find GetSystemMetrics.");
+        install_hook(GetProcAddress(user32, "EnumDisplayDevicesW"),
+            reinterpret_cast<LPVOID>(&hooked_EnumDisplayDevicesW),
+            reinterpret_cast<LPVOID*>(&orig_EnumDisplayDevicesW),
+            "EnumDisplayDevicesW hook installed.", "could not find EnumDisplayDevicesW.");
     }
 
     // GetDeviceCaps(VREFRESH) — used by Steam for refresh rate in System Info

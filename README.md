@@ -22,6 +22,8 @@ The machine ID format Steam sends internally: `GUIDHASH + "BB3" + MACHASH + "FF2
 | **Monitor resolution** | `GetSystemMetrics` (SM_CXSCREEN, SM_CYSCREEN, SM_CMONITORS, SM_C/XYVIRTUALSCREEN) + `EnumDisplaySettingsW/Ex` |
 | **Monitor refresh rate** | `GetDeviceCaps(VREFRESH)` |
 | **Storage type / size** | `MSFT_PhysicalDisk` WMI — `MediaType` (SSD=4, HDD=3) and `Size` |
+| **Sound card** | WMI (`Win32_SoundDevice`) — `Name`, `Caption`, `Description` |
+| **Display model** | WMI (`Win32_DesktopMonitor`) + `EnumDisplayDevicesW` — `Name`/`Caption`/`Description` and monitor `DeviceString` |
 
 ---
 
@@ -55,7 +57,9 @@ Values are **persistent per Steam account** — the same spoofed fingerprint is 
         "storage_ssds": 1,
         "storage_ssd_size": "1000G",
         "storage_hdds": 0,
-        "storage_hdd_size": ""
+        "storage_hdd_size": "",
+        "sound_card": "Realtek High Definition Audio",
+        "display_model": "Dell S2721DGF"
     }
 }
 ```
@@ -118,6 +122,8 @@ Output: `x64/Release/injector.exe`
 | `ram_mb` | Common RAM totals seen in the Steam Hardware Survey |
 | `monitors` | Resolution + refresh combinations from the Steam Hardware Survey |
 | `storage` | SSD/HDD count and size combinations |
+| `sound_cards` | Common Windows audio device names |
+| `display_models` | Real monitor model names from popular consumer brands (ASUS, Dell, LG, Samsung, Acer, BenQ, HP, MSI, ViewSonic, Philips, Iiyama, AOC) |
 
 GPU entries come from the [PCI IDs database](https://pci-ids.ucw.cz/) filtered to device ID ranges that match real desktop cards. Boards are hand-curated from popular consumer models.
 
@@ -144,6 +150,10 @@ After regenerating, copy `hardware_pool.json` next to `injector.exe` before runn
 ---
 
 ## Known limitations
+
+### Display model spoofing — unknown if Steam actually reads this
+
+It's unclear whether Steam reads monitor model names at all, or uses them in any fingerprint. `Win32_DesktopMonitor` and `EnumDisplayDevicesW` are hooked and will return the spoofed model if Steam ever queries them, but there's no confirmed evidence that this data contributes to the machine ID or ban detection. Included anyway — better safe than sorry.
 
 ### Monitor Refresh Rate shows real value in Steam System Info
 

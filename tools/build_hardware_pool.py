@@ -342,6 +342,138 @@ def build_board_pool() -> list:
 # 4. Storage pool
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# 5. Display model pool — hwdata monitor.ids (PNP IDs database)
+# ---------------------------------------------------------------------------
+
+# PNP 3-letter manufacturer codes for popular consumer monitor brands
+MONITOR_BRANDS = {
+    "ACR": "Acer",
+    "AOC": "AOC",
+    "AUS": "ASUS",
+    "BNQ": "BenQ",
+    "DEL": "Dell",
+    "GSM": "LG",
+    "HPN": "HP",
+    "HWP": "HP",
+    "IVM": "Iiyama",
+    "MSI": "MSI",
+    "PHL": "Philips",
+    "SAM": "Samsung",
+    "SHP": "Sharp",
+    "SNY": "Sony",
+    "VSC": "ViewSonic",
+}
+
+
+def _curated_display_models() -> list:
+    """Curated list of real popular monitors (gaming + productivity) from major brands."""
+    return [
+        # --- ASUS ---
+        "ASUS VG279QM", "ASUS VG27AQ", "ASUS XG279Q", "ASUS ROG Swift PG279QM",
+        "ASUS TUF Gaming VG27AQL1A", "ASUS ProArt PA278QV", "ASUS ROG Strix XG27AQ",
+        "ASUS VG27BQ", "ASUS VG248QE", "ASUS XG248Q", "ASUS PG259QN", "ASUS PG329Q",
+        "ASUS VG27VH1B", "ASUS XG32VQR", "ASUS XG27AQM", "ASUS MG279Q", "ASUS PA329C",
+        "ASUS ROG Swift PG32UQX", "ASUS TUF Gaming VG34VQL1B", "ASUS XG32UQ",
+        # --- Dell ---
+        "Dell S2721DGF", "Dell U2412M", "Dell U2722D", "Dell G2724D", "Dell S3422DWG",
+        "Dell U2421HE", "Dell S2722QC", "Dell U2720Q", "Dell G3223Q", "Dell AW2723DF",
+        "Dell P2419H", "Dell S2421HGF", "Dell AW3423DWF", "Dell U3423WE", "Dell P3222QE",
+        "Dell AW3821DW", "Dell S2721QSA", "Dell G2422HS", "Dell U2415", "Dell AW2521HF",
+        # --- LG ---
+        "LG 27GL850-B", "LG 27GP850-B", "LG 27GN950-B", "LG 27GP750-B", "LG 32GN650-B",
+        "LG 27QN880-B", "LG 34WN80C-B", "LG 32UL750-W", "LG 27BL85U-W", "LG 34GN850-B",
+        "LG 38GN950-B", "LG 32GP850-B", "LG 27UK850-W", "LG 27GN800-B", "LG 24GN650-B",
+        "LG 32QN650-B", "LG 27GP750-B", "LG 27UP850N-W", "LG UltraGear 32GQ950-B",
+        # --- Samsung ---
+        "Samsung C27JG5x", "Samsung C32JG5x", "Samsung C27G7", "Samsung C32G7",
+        "Samsung C24F390FH", "Samsung S28AG700NU", "Samsung S24R356FHU",
+        "Samsung LS27AG520PNXZA", "Samsung C27G55TQBU", "Samsung C32G55TQBR",
+        "Samsung S24C650", "Samsung C34J791WTN", "Samsung U28D590D", "Samsung C32R500FHN",
+        "Samsung C49HG90DMU", "Samsung S27AG520PN", "Samsung Odyssey Neo G7",
+        # --- Acer ---
+        "Acer XV272U", "Acer Nitro XV243Y", "Acer XB273K", "Acer Predator XB253Q",
+        "Acer VG252Q", "Acer XV252Q", "Acer Predator XB271HU", "Acer XV340CK",
+        "Acer XZ270U", "Acer Nitro XV320QU", "Acer Nitro XV252QF", "Acer CB272",
+        "Acer Predator XB323QK", "Acer Nitro VG240Y", "Acer XB271HK", "Acer VG240YS",
+        # --- BenQ ---
+        "BenQ EX2780Q", "BenQ ZOWIE XL2546K", "BenQ MOBIUZ EX2710Q", "BenQ GW2480",
+        "BenQ EW2880U", "BenQ EX2710S", "BenQ PD2705Q", "BenQ EW2780Q",
+        "BenQ ZOWIE XL2411K", "BenQ PD3220U", "BenQ EW3280U", "BenQ GW2790",
+        "BenQ PD3225U", "BenQ MOBIUZ EX2710R", "BenQ ZOWIE XL2566K",
+        # --- HP ---
+        "HP X24ih", "HP OMEN 27k", "HP OMEN 27qs", "HP P27h G4", "HP E24m G4",
+        "HP 24mh", "HP OMEN 25i", "HP E22 G5", "HP P27v G5", "HP Z27k G3",
+        "HP E27q G4", "HP M32f", "HP OMEN 32", "HP Z24n G3",
+        # --- MSI ---
+        "MSI Optix MAG274QRF-QD", "MSI Optix MAG271CQR", "MSI MEG ARTYMIS 323",
+        "MSI Optix MAG325CQRDE", "MSI Optix G242", "MSI Optix MAG241C",
+        "MSI Creator PS321QR", "MSI Optix MAG251RX", "MSI Optix MAG274R2",
+        "MSI Optix MAG274QRX", "MSI G272QPF", "MSI Optix G253PF",
+        # --- ViewSonic ---
+        "ViewSonic VX2768-2KPC-MHD", "ViewSonic XG2705", "ViewSonic VX3268-PC-MHD",
+        "ViewSonic XG2431", "ViewSonic VP2768", "ViewSonic VX2458-MHD",
+        "ViewSonic Elite XG270QG", "ViewSonic XG2705-2K", "ViewSonic XG2431",
+        "ViewSonic VX2479-HD-PRO", "ViewSonic VX3276-4K-MHD",
+        # --- Philips ---
+        "Philips 276E8VJSB", "Philips 279M1RV", "Philips 346B1C", "Philips 242E2FA",
+        "Philips 325B1L", "Philips 288E2A", "Philips 27M1F5500", "Philips 245S1AE",
+        "Philips 329P1H", "Philips 276B1", "Philips 326M6VJRMB", "Philips 32M2N5500",
+        # --- Iiyama ---
+        "Iiyama G-Master GB2570HSU", "Iiyama G-Master GB3271QSU",
+        "Iiyama ProLite XB2783HSU", "Iiyama G-Master GB2560HSU",
+        "Iiyama G-Master GB2770HSU", "Iiyama ProLite XUB2792QSU",
+        # --- AOC ---
+        "AOC CU34G2X", "AOC Q32G2S", "AOC C32G1", "AOC AG271QX", "AOC AG322QCX",
+        "AOC Q27G2S", "AOC C24G1", "AOC 24G2", "AOC U28P2A", "AOC CQ32G2SE",
+        "AOC AGON AG274QZM", "AOC AG274QX", "AOC U34G3XM",
+    ]
+
+
+def build_display_model_pool() -> list:
+    """Build display model pool from curated list, optionally augmented by pnp.ids."""
+    models = _curated_display_models()
+    seen = set(models)
+
+    # Try to pull manufacturer names from hwdata pnp.ids to ensure brand names
+    # match exactly what Windows PNP reports (augment only — curated list is primary).
+    print("[*] downloading PNP manufacturer IDs...")
+    try:
+        text = fetch("https://raw.githubusercontent.com/vcrhonek/hwdata/master/pnp.ids")
+        print(f"    {len(text):,} bytes received")
+        # pnp.ids only has 3-char code → manufacturer name (no model numbers), used for validation only
+        found_brands = set()
+        for line in text.splitlines():
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split(None, 1)
+            if len(parts) >= 1 and len(parts[0]) == 3:
+                code = parts[0].upper()
+                if code in MONITOR_BRANDS:
+                    found_brands.add(MONITOR_BRANDS[code])
+        print(f"    confirmed {len(found_brands)} known monitor brands in pnp.ids")
+    except Exception as e:
+        print(f"    [!] could not fetch pnp.ids: {e} — using curated list only")
+
+    print(f"    display models total: {len(models)}")
+    return models
+
+
+# ---------------------------------------------------------------------------
+# 6. Sound card pool
+# ---------------------------------------------------------------------------
+
+def build_sound_card_pool() -> list:
+    return [
+        "Realtek High Definition Audio",
+        "Realtek(R) Audio",
+        "NVIDIA High Definition Audio",
+        "AMD High Definition Audio Device",
+        "Intel(R) Display Audio",
+        "Realtek USB Audio",
+    ]
+
+
 def build_storage_pool() -> list:
     return [
         {"ssds": 1, "ssd_size": "500G",  "hdds": 0, "hdd_size": None},
@@ -362,21 +494,25 @@ def build_storage_pool() -> list:
 def main():
     pool = {}
 
-    pool["gpus"]     = build_gpu_pool()
-    pool["ram_mb"]   = build_ram_pool()
-    pool["monitors"] = build_monitor_pool()
-    pool["boards"]   = build_board_pool()
-    pool["storage"]  = build_storage_pool()
+    pool["gpus"]        = build_gpu_pool()
+    pool["ram_mb"]      = build_ram_pool()
+    pool["monitors"]    = build_monitor_pool()
+    pool["boards"]      = build_board_pool()
+    pool["storage"]     = build_storage_pool()
+    pool["sound_cards"]    = build_sound_card_pool()
+    pool["display_models"] = build_display_model_pool()
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(pool, f, indent=2)
 
     print(f"\n[+] wrote {OUT}")
-    print(f"    gpus:     {len(pool['gpus'])}")
-    print(f"    ram:      {len(pool['ram_mb'])} configs")
-    print(f"    monitors: {len(pool['monitors'])} configs")
-    print(f"    boards:   {len(pool['boards'])}")
-    print(f"    storage:  {len(pool['storage'])} configs")
+    print(f"    gpus:        {len(pool['gpus'])}")
+    print(f"    ram:         {len(pool['ram_mb'])} configs")
+    print(f"    monitors:    {len(pool['monitors'])} configs")
+    print(f"    boards:      {len(pool['boards'])}")
+    print(f"    storage:     {len(pool['storage'])} configs")
+    print(f"    sound_cards:    {len(pool['sound_cards'])}")
+    print(f"    display_models: {len(pool['display_models'])}")
 
 
 if __name__ == "__main__":

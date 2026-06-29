@@ -34,6 +34,8 @@ struct spoofer_ipc {
     char    storage_ssd_size[16];
     int32_t storage_hdds;
     char    storage_hdd_size[16];
+    char    sound_card[64];
+    char    display_model[64];
 };
 
 struct hw_gpu     { std::string name, vendor_id, device_id; int vram_mb = 0; };
@@ -51,6 +53,8 @@ struct account_profile {
     int         ram_mb = 0;
     hw_monitor  monitor;
     hw_storage  storage;
+    std::string sound_card;
+    std::string display_model;
 };
 
 namespace profiles {
@@ -167,6 +171,27 @@ static std::vector<std::string> json_array_objects(const std::string& json, cons
     return result;
 }
 
+static std::vector<std::string> json_array_strings(const std::string& json, const std::string& key) {
+    std::vector<std::string> result;
+    auto p = json.find("\"" + key + "\"");
+    if (p == std::string::npos) return result;
+    p = json.find('[', p);
+    if (p == std::string::npos) return result;
+    ++p;
+    while (p < json.size()) {
+        while (p < json.size() && std::strchr(" \t\r\n,", json[p])) ++p;
+        if (p >= json.size() || json[p] == ']') break;
+        if (json[p] == '"') {
+            ++p;
+            auto e = json.find('"', p);
+            if (e == std::string::npos) break;
+            result.push_back(json.substr(p, e - p));
+            p = e + 1;
+        } else { ++p; }
+    }
+    return result;
+}
+
 static std::vector<int> json_array_ints(const std::string& json, const std::string& key) {
     std::vector<int> result;
     auto p = json.find("\"" + key + "\"");
@@ -193,6 +218,8 @@ struct hw_pool {
     std::vector<int>        ram_mb;
     std::vector<hw_monitor> monitors;
     std::vector<hw_storage> storage;
+    std::vector<std::string> sound_cards;
+    std::vector<std::string> display_models;
     bool empty() const { return gpus.empty() && boards.empty(); }
 };
 
@@ -237,6 +264,8 @@ static hw_pool load_pool() {
         s.hdd_size = json_str(obj, "hdd_size");
         pool.storage.push_back(s);
     }
+    pool.sound_cards    = json_array_strings(json, "sound_cards");
+    pool.display_models = json_array_strings(json, "display_models");
     return pool;
 }
 
@@ -300,6 +329,8 @@ static ProfileMap load_all(const std::string& path) {
         p.storage.ssd_size      = json_str(block, "storage_ssd_size");
         p.storage.hdds          = json_int(block, "storage_hdds");
         p.storage.hdd_size      = json_str(block, "storage_hdd_size");
+        p.sound_card            = json_str(block, "sound_card");
+        p.display_model         = json_str(block, "display_model");
 
         if (!p.machine_guid.empty()) result[key] = p;
         pos = close + 1;
@@ -332,7 +363,9 @@ static void save_all(const std::string& path, const ProfileMap& pm) {
           << "        \"storage_ssds\": "          << p.storage.ssds          << ",\n"
           << "        \"storage_ssd_size\": \""    << p.storage.ssd_size      << "\",\n"
           << "        \"storage_hdds\": "          << p.storage.hdds          << ",\n"
-          << "        \"storage_hdd_size\": \""    << p.storage.hdd_size      << "\"\n"
+          << "        \"storage_hdd_size\": \""    << p.storage.hdd_size      << "\",\n"
+          << "        \"sound_card\": \""          << p.sound_card             << "\",\n"
+          << "        \"display_model\": \""       << p.display_model          << "\"\n"
           << "    }";
     }
     f << "\n}\n";
@@ -371,15 +404,17 @@ static account_profile load_or_create(const std::string& username) {
     if (it != all.end()) {
         account_profile& p = it->second;
         // Backfill hardware fields that are missing (profile predates pool support)
-        bool needs_hw = p.gpu.name.empty() || p.ram_mb == 0;
+        bool needs_hw = p.gpu.name.empty() || p.ram_mb == 0 || p.sound_card.empty() || p.display_model.empty();
         if (needs_hw) {
             hw_pool pool = load_pool();
             auto eng = make_rng();
-            if (!pool.gpus.empty()     && p.gpu.name.empty())   p.gpu     = pool_pick(pool.gpus,     eng);
-            if (!pool.boards.empty()   && p.board.model.empty()) p.board   = pool_pick(pool.boards,   eng);
-            if (!pool.ram_mb.empty()   && p.ram_mb == 0)         p.ram_mb  = pool_pick(pool.ram_mb,   eng);
-            if (!pool.monitors.empty() && p.monitor.width == 0)  p.monitor = pool_pick(pool.monitors, eng);
-            if (!pool.storage.empty()  && p.storage.ssds == 0)   p.storage = pool_pick(pool.storage,  eng);
+            if (!pool.gpus.empty()        && p.gpu.name.empty())      p.gpu        = pool_pick(pool.gpus,        eng);
+            if (!pool.boards.empty()      && p.board.model.empty())   p.board      = pool_pick(pool.boards,      eng);
+            if (!pool.ram_mb.empty()      && p.ram_mb == 0)           p.ram_mb     = pool_pick(pool.ram_mb,      eng);
+            if (!pool.monitors.empty()    && p.monitor.width == 0)    p.monitor    = pool_pick(pool.monitors,    eng);
+            if (!pool.storage.empty()     && p.storage.ssds == 0)     p.storage    = pool_pick(pool.storage,     eng);
+            if (!pool.sound_cards.empty()    && p.sound_card.empty())    p.sound_card    = pool_pick(pool.sound_cards,    eng);
+            if (!pool.display_models.empty() && p.display_model.empty()) p.display_model = pool_pick(pool.display_models, eng);
             save_all(path, all);
             std::cout << "[*] backfilled hardware for: " << username << "\n";
         } else {
@@ -397,11 +432,13 @@ static account_profile load_or_create(const std::string& username) {
     p.disk_serial  = rand_disk();
     p.pc_name      = rand_pc_name();
 
-    if (!pool.gpus.empty())     p.gpu     = pool_pick(pool.gpus,     eng);
-    if (!pool.boards.empty())   p.board   = pool_pick(pool.boards,   eng);
-    if (!pool.ram_mb.empty())   p.ram_mb  = pool_pick(pool.ram_mb,   eng);
-    if (!pool.monitors.empty()) p.monitor = pool_pick(pool.monitors, eng);
-    if (!pool.storage.empty())  p.storage = pool_pick(pool.storage,  eng);
+    if (!pool.gpus.empty())        p.gpu        = pool_pick(pool.gpus,        eng);
+    if (!pool.boards.empty())      p.board      = pool_pick(pool.boards,      eng);
+    if (!pool.ram_mb.empty())      p.ram_mb     = pool_pick(pool.ram_mb,      eng);
+    if (!pool.monitors.empty())    p.monitor    = pool_pick(pool.monitors,    eng);
+    if (!pool.storage.empty())     p.storage    = pool_pick(pool.storage,     eng);
+    if (!pool.sound_cards.empty())    p.sound_card    = pool_pick(pool.sound_cards,    eng);
+    if (!pool.display_models.empty()) p.display_model = pool_pick(pool.display_models, eng);
 
     if (pool.empty())
         std::cout << "[!] hardware_pool.json not found — hardware fields will be empty\n";
@@ -441,6 +478,8 @@ static HANDLE publish(const account_profile& p) {
     strncpy_s(ipc->storage_ssd_size,    p.storage.ssd_size.c_str(),   sizeof(ipc->storage_ssd_size)    - 1);
     ipc->storage_hdds    = p.storage.hdds;
     strncpy_s(ipc->storage_hdd_size,    p.storage.hdd_size.c_str(),   sizeof(ipc->storage_hdd_size)    - 1);
+    strncpy_s(ipc->sound_card,          p.sound_card.c_str(),         sizeof(ipc->sound_card)          - 1);
+    strncpy_s(ipc->display_model,       p.display_model.c_str(),      sizeof(ipc->display_model)       - 1);
 
     UnmapViewOfFile(ipc);
     return h;

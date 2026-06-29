@@ -26,6 +26,8 @@ struct spoofer_ipc {
     char    storage_ssd_size[16];
     int32_t storage_hdds;
     char    storage_hdd_size[16];
+    char    sound_card[64];
+    char    display_model[64];
 };
 
 DWORD WINAPI MainThread(LPVOID)
@@ -57,6 +59,8 @@ DWORD WINAPI MainThread(LPVOID)
             profile.storage_ssd_size    = ipc->storage_ssd_size;
             profile.storage_hdds        = ipc->storage_hdds;
             profile.storage_hdd_size    = ipc->storage_hdd_size;
+            profile.sound_card          = ipc->sound_card;
+            profile.display_model       = ipc->display_model;
             UnmapViewOfFile(ipc);
             utils::logdbg("using persistent HWID profile from injector");
         } else {
