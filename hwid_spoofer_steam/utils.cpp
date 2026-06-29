@@ -81,37 +81,28 @@ namespace utils
         return serial;
     }
 
-    #ifndef NDEBUG
     void logdbg(const char* format, ...)
     {
-        printf("[github.com/wizenx] ");
-
+        char msg[512];
         va_list args;
         va_start(args, format);
-        vprintf(format, args);
-        printf("\n");
+        vsnprintf(msg, sizeof(msg), format, args);
         va_end(args);
-    }
 
-    void initconsole()
-    {
-        if (!AllocConsole())
-        {
-            return;
+        char line[560];
+        snprintf(line, sizeof(line), "[spoofer] %s\n", msg);
+
+        HANDLE h = CreateFileA("C:\\spoofer.log",
+            FILE_APPEND_DATA, FILE_SHARE_READ, nullptr,
+            OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (h != INVALID_HANDLE_VALUE) {
+            DWORD written;
+            WriteFile(h, line, static_cast<DWORD>(strlen(line)), &written, nullptr);
+            CloseHandle(h);
         }
-
-        FILE* stream = nullptr;
-        freopen_s(&stream, "CONOUT$", "w", stdout);
-    }
-    #else
-    void logdbg(const char*, ...)
-    {
     }
 
-    void initconsole()
-    {
-    }
-    #endif
+    void initconsole() {}
 
     uintptr_t find_pattern(const char* module_name, const char* pattern)
     {

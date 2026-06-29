@@ -1,0 +1,1633 @@
+{
+  "gpus": [
+    {
+      "name": "NVIDIA GeForce GTX 1080 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1b01",
+      "vram_mb": 11264
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1080 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1b06",
+      "vram_mb": 11264
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1080",
+      "vendor_id": "0x10de",
+      "device_id": "0x1b80",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1070",
+      "vendor_id": "0x10de",
+      "device_id": "0x1b81",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1070 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1b82",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1b83",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1b84",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1080",
+      "vendor_id": "0x10de",
+      "device_id": "0x1ba0",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1070",
+      "vendor_id": "0x10de",
+      "device_id": "0x1ba1",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1070",
+      "vendor_id": "0x10de",
+      "device_id": "0x1ba2",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1070",
+      "vendor_id": "0x10de",
+      "device_id": "0x1bad",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1080",
+      "vendor_id": "0x10de",
+      "device_id": "0x1be0",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1070",
+      "vendor_id": "0x10de",
+      "device_id": "0x1be1",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c02",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c03",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c04",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c06",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c20",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c21",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c22",
+      "vram_mb": 2048
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c23",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c60",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c61",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c62",
+      "vram_mb": 2048
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c81",
+      "vram_mb": 2048
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c82",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c83",
+      "vram_mb": 2048
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c8c",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c8d",
+      "vram_mb": 2048
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c8f",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c91",
+      "vram_mb": 2048
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050",
+      "vendor_id": "0x10de",
+      "device_id": "0x1c92",
+      "vram_mb": 2048
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1ccc",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050",
+      "vendor_id": "0x10de",
+      "device_id": "0x1ccd",
+      "vram_mb": 2048
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e03",
+      "vram_mb": 11264
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e04",
+      "vram_mb": 11264
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e07",
+      "vram_mb": 11264
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e2d",
+      "vram_mb": 11264
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e2e",
+      "vram_mb": 11264
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e81",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e82",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e84",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e87",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e89",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e90",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e91",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x1e93",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080",
+      "vendor_id": "0x10de",
+      "device_id": "0x1eae",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x1ec2",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x1ec7",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080",
+      "vendor_id": "0x10de",
+      "device_id": "0x1ed0",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x1ed1",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x1ed3",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f02",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f03",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f06",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f07",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f08",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1660 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f09",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f0a",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f10",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f11",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f12",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f14",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f15",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f42",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f47",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f50",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f51",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f54",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f55",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f82",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f91",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f92",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f94",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f95",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f96",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f99",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x1f9d",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x1fd9",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x1fdd",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1660 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2182",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1660",
+      "vendor_id": "0x10de",
+      "device_id": "0x2184",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x2187",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x2188",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1660 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2191",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "vendor_id": "0x10de",
+      "device_id": "0x2192",
+      "vram_mb": 4096
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1660 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x21c4",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1660 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x21d1",
+      "vram_mb": 6144
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3090 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2203",
+      "vram_mb": 24576
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3090",
+      "vendor_id": "0x10de",
+      "device_id": "0x2204",
+      "vram_mb": 24576
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2205",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080",
+      "vendor_id": "0x10de",
+      "device_id": "0x2206",
+      "vram_mb": 10240
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2207",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2208",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080",
+      "vendor_id": "0x10de",
+      "device_id": "0x220a",
+      "vram_mb": 10240
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080",
+      "vendor_id": "0x10de",
+      "device_id": "0x2216",
+      "vram_mb": 10240
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3090",
+      "vendor_id": "0x10de",
+      "device_id": "0x222b",
+      "vram_mb": 24576
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080",
+      "vendor_id": "0x10de",
+      "device_id": "0x222f",
+      "vram_mb": 10240
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2414",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2420",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2460",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2482",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070",
+      "vendor_id": "0x10de",
+      "device_id": "0x2484",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2486",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x2487",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070",
+      "vendor_id": "0x10de",
+      "device_id": "0x2488",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2489",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x248c",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070",
+      "vendor_id": "0x10de",
+      "device_id": "0x248d",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x248e",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080",
+      "vendor_id": "0x10de",
+      "device_id": "0x249c",
+      "vram_mb": 10240
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070",
+      "vendor_id": "0x10de",
+      "device_id": "0x249d",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x24a0",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x24ad",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070",
+      "vendor_id": "0x10de",
+      "device_id": "0x24af",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070",
+      "vendor_id": "0x10de",
+      "device_id": "0x24bf",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x24c7",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070",
+      "vendor_id": "0x10de",
+      "device_id": "0x24c8",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x24c9",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080",
+      "vendor_id": "0x10de",
+      "device_id": "0x24dc",
+      "vram_mb": 10240
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070",
+      "vendor_id": "0x10de",
+      "device_id": "0x24dd",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x24e0",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x2501",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x2503",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x2504",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x2507",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x2508",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x2509",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x2520",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x2521",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x2523",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x252f",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x2544",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x2560",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "vendor_id": "0x10de",
+      "device_id": "0x2561",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x2563",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x2582",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x2583",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x2584",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x25a0",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x25a2",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x25a5",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x25ab",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x25ac",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x25af",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x25e0",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x25e2",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x25e5",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x25ec",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2689",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4080",
+      "vendor_id": "0x10de",
+      "device_id": "0x2702",
+      "vram_mb": 16384
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4080",
+      "vendor_id": "0x10de",
+      "device_id": "0x2703",
+      "vram_mb": 16384
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4080",
+      "vendor_id": "0x10de",
+      "device_id": "0x2704",
+      "vram_mb": 16384
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2705",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070",
+      "vendor_id": "0x10de",
+      "device_id": "0x2709",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2782",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070 Super",
+      "vendor_id": "0x10de",
+      "device_id": "0x2783",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070",
+      "vendor_id": "0x10de",
+      "device_id": "0x2786",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4060 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2788",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4080",
+      "vendor_id": "0x10de",
+      "device_id": "0x27a0",
+      "vram_mb": 16384
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4080",
+      "vendor_id": "0x10de",
+      "device_id": "0x27e0",
+      "vram_mb": 16384
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4060 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2803",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4060 Ti",
+      "vendor_id": "0x10de",
+      "device_id": "0x2805",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4060",
+      "vendor_id": "0x10de",
+      "device_id": "0x2808",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070",
+      "vendor_id": "0x10de",
+      "device_id": "0x2820",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x2822",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070",
+      "vendor_id": "0x10de",
+      "device_id": "0x2860",
+      "vram_mb": 12288
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4060",
+      "vendor_id": "0x10de",
+      "device_id": "0x2882",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4060",
+      "vendor_id": "0x10de",
+      "device_id": "0x28a0",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x28a3",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4060",
+      "vendor_id": "0x10de",
+      "device_id": "0x28e0",
+      "vram_mb": 8192
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "vendor_id": "0x10de",
+      "device_id": "0x28e3",
+      "vram_mb": 8192
+    },
+    {
+      "name": "AMD Radeon RX 6700",
+      "vendor_id": "0x1002",
+      "device_id": "0x67d7",
+      "vram_mb": 10240
+    },
+    {
+      "name": "AMD Radeon RX 580",
+      "vendor_id": "0x1002",
+      "device_id": "0x67df",
+      "vram_mb": 8192
+    },
+    {
+      "name": "AMD Radeon RX 5700",
+      "vendor_id": "0x1002",
+      "device_id": "0x7310",
+      "vram_mb": 8192
+    },
+    {
+      "name": "AMD Radeon RX 5700",
+      "vendor_id": "0x1002",
+      "device_id": "0x7312",
+      "vram_mb": 8192
+    },
+    {
+      "name": "AMD Radeon RX 5700 XT",
+      "vendor_id": "0x1002",
+      "device_id": "0x7319",
+      "vram_mb": 8192
+    },
+    {
+      "name": "AMD Radeon RX 5700",
+      "vendor_id": "0x1002",
+      "device_id": "0x731b",
+      "vram_mb": 8192
+    },
+    {
+      "name": "AMD Radeon RX 5700 XT",
+      "vendor_id": "0x1002",
+      "device_id": "0x731f",
+      "vram_mb": 8192
+    },
+    {
+      "name": "AMD Radeon RX 6800",
+      "vendor_id": "0x1002",
+      "device_id": "0x73a3",
+      "vram_mb": 16384
+    },
+    {
+      "name": "AMD Radeon RX 6950 XT",
+      "vendor_id": "0x1002",
+      "device_id": "0x73a5",
+      "vram_mb": 16384
+    },
+    {
+      "name": "AMD Radeon RX 6800",
+      "vendor_id": "0x1002",
+      "device_id": "0x73ab",
+      "vram_mb": 16384
+    },
+    {
+      "name": "AMD Radeon RX 6900 XT",
+      "vendor_id": "0x1002",
+      "device_id": "0x73af",
+      "vram_mb": 16384
+    },
+    {
+      "name": "AMD Radeon RX 6900 XT",
+      "vendor_id": "0x1002",
+      "device_id": "0x73bf",
+      "vram_mb": 16384
+    },
+    {
+      "name": "AMD Radeon RX 6800",
+      "vendor_id": "0x1002",
+      "device_id": "0x73df",
+      "vram_mb": 16384
+    },
+    {
+      "name": "AMD Radeon RX 6600",
+      "vendor_id": "0x1002",
+      "device_id": "0x73e1",
+      "vram_mb": 8192
+    },
+    {
+      "name": "AMD Radeon RX 6600",
+      "vendor_id": "0x1002",
+      "device_id": "0x73e3",
+      "vram_mb": 8192
+    },
+    {
+      "name": "AMD Radeon RX 6800",
+      "vendor_id": "0x1002",
+      "device_id": "0x73ef",
+      "vram_mb": 16384
+    },
+    {
+      "name": "AMD Radeon RX 7600",
+      "vendor_id": "0x1002",
+      "device_id": "0x73f0",
+      "vram_mb": 8192
+    },
+    {
+      "name": "AMD Radeon RX 6600 XT",
+      "vendor_id": "0x1002",
+      "device_id": "0x73ff",
+      "vram_mb": 8192
+    },
+    {
+      "name": "AMD Radeon RX 7900 XTX",
+      "vendor_id": "0x1002",
+      "device_id": "0x744c",
+      "vram_mb": 24576
+    },
+    {
+      "name": "AMD Radeon RX 7800 XT",
+      "vendor_id": "0x1002",
+      "device_id": "0x747e",
+      "vram_mb": 16384
+    },
+    {
+      "name": "AMD Radeon RX 7600",
+      "vendor_id": "0x1002",
+      "device_id": "0x7480",
+      "vram_mb": 8192
+    },
+    {
+      "name": "AMD Radeon RX 7600",
+      "vendor_id": "0x1002",
+      "device_id": "0x7483",
+      "vram_mb": 8192
+    }
+  ],
+  "ram_mb": [
+    8192,
+    12288,
+    16384,
+    24576,
+    32768,
+    65536
+  ],
+  "monitors": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "refresh": 60
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "refresh": 75
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "refresh": 144
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "refresh": 165
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "refresh": 240
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "refresh": 60
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "refresh": 144
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "refresh": 165
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "refresh": 240
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "refresh": 60
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "refresh": 120
+    },
+    {
+      "width": 1680,
+      "height": 1050,
+      "refresh": 60
+    },
+    {
+      "width": 1280,
+      "height": 1024,
+      "refresh": 60
+    },
+    {
+      "width": 2560,
+      "height": 1080,
+      "refresh": 60
+    },
+    {
+      "width": 2560,
+      "height": 1080,
+      "refresh": 144
+    },
+    {
+      "width": 3440,
+      "height": 1440,
+      "refresh": 100
+    },
+    {
+      "width": 3440,
+      "height": 1440,
+      "refresh": 144
+    }
+  ],
+  "boards": [
+    {
+      "model": "B550M Steel Legend",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "B550 Steel Legend",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "B550 Phantom Gaming 4",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "B550 Extreme4",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "B450M Steel Legend",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "B450M Pro4",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "B450 Steel Legend",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "X570 Steel Legend",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "X570 Taichi",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "X570 Phantom Gaming X",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "X670E Steel Legend",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "Z690 Steel Legend",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "Z790 Steel Legend WiFi",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "H670 Steel Legend",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "H510M-HDV",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "B660M Pro RS",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "A320M-HDV",
+      "manufacturer": "ASRock"
+    },
+    {
+      "model": "ROG STRIX B550-F GAMING",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "ROG STRIX B550-A GAMING",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "ROG STRIX X570-E GAMING",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "ROG STRIX X570-F GAMING",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "ROG CROSSHAIR VIII HERO",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "ROG CROSSHAIR X670E HERO",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "ROG STRIX Z690-A GAMING WIFI D4",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "ROG STRIX Z790-E GAMING WIFI",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "PRIME B550M-A",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "PRIME B550-PLUS",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "PRIME B450M-A II",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "PRIME B450-PLUS",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "PRIME X570-P",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "TUF GAMING B550-PLUS",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "TUF GAMING B550M-PLUS",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "TUF GAMING X570-PLUS",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "TUF GAMING Z690-PLUS WIFI D4",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "TUF GAMING Z790-PLUS WIFI",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "TUF GAMING B660M-PLUS WIFI D4",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "ProArt X670E-CREATOR WIFI",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "PRIME H510M-E",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "PRIME H610M-K D4",
+      "manufacturer": "ASUSTeK Computer Inc."
+    },
+    {
+      "model": "MAG B550 TOMAHAWK",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MAG B550M MORTAR",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MAG B550M MORTAR WIFI",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MPG B550 GAMING EDGE WIFI",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MPG X570 GAMING EDGE WIFI",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MPG X570 GAMING PRO CARBON WIFI",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MEG X570 UNIFY",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MEG X570 ACE",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MAG X570S TORPEDO MAX",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "PRO B550-VC",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MAG B660 TOMAHAWK WIFI DDR4",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MAG Z690 TOMAHAWK WIFI DDR4",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MAG Z790 TOMAHAWK WIFI",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MPG Z690 CARBON WIFI",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MPG Z790 CARBON WIFI",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MEG Z690 UNIFY",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "PRO H610M-E DDR4",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "PRO B660M-A WIFI DDR4",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "MAG B450 TOMAHAWK MAX",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "B450M MORTAR MAX",
+      "manufacturer": "Micro-Star International Co., Ltd."
+    },
+    {
+      "model": "B550 AORUS PRO V2",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "B550 AORUS MASTER",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "B550 AORUS ELITE V2",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "B550M AORUS PRO-P",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "B550M DS3H",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "B450 AORUS ELITE",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "B450M DS3H",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "X570 AORUS MASTER",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "X570 AORUS PRO WIFI",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "X570 AORUS ELITE WIFI",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "X670E AORUS MASTER",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "X670E AORUS PRO X",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "Z690 AORUS MASTER",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "Z690 AORUS PRO",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "Z790 AORUS MASTER",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "Z790 AORUS PRO X",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "H610M S2H DDR4",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "H510M S2H",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    },
+    {
+      "model": "B660M DS3H AX DDR4",
+      "manufacturer": "Gigabyte Technology Co., Ltd."
+    }
+  ],
+  "storage": [
+    {
+      "ssds": 1,
+      "ssd_size": "500G",
+      "hdds": 0,
+      "hdd_size": null
+    },
+    {
+      "ssds": 1,
+      "ssd_size": "1000G",
+      "hdds": 0,
+      "hdd_size": null
+    },
+    {
+      "ssds": 1,
+      "ssd_size": "2000G",
+      "hdds": 0,
+      "hdd_size": null
+    },
+    {
+      "ssds": 1,
+      "ssd_size": "500G",
+      "hdds": 1,
+      "hdd_size": "1000G"
+    },
+    {
+      "ssds": 1,
+      "ssd_size": "1000G",
+      "hdds": 1,
+      "hdd_size": "1000G"
+    },
+    {
+      "ssds": 1,
+      "ssd_size": "1000G",
+      "hdds": 1,
+      "hdd_size": "2000G"
+    },
+    {
+      "ssds": 2,
+      "ssd_size": "500G",
+      "hdds": 0,
+      "hdd_size": null
+    },
+    {
+      "ssds": 2,
+      "ssd_size": "1000G",
+      "hdds": 0,
+      "hdd_size": null
+    }
+  ]
+}
