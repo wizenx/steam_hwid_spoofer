@@ -170,3 +170,11 @@ The profile's `storage_ssd_size` applies to disk index 0. Any additional physica
 ### Pattern signatures break on Steam updates
 
 The GUID, MAC address, and disk serial hooks rely on byte patterns scanned against `steamclient64.dll`. Valve updates this DLL frequently. If spoofed values stop appearing after a Steam update, the patterns in `hwid_spoofer_steam/patterns.h` need to be re-derived via xref analysis (`FillInMachineIDInfo` → follow the three call sites).
+
+**Quick check after a Steam update:**
+
+```
+python tools/verify_patterns.py
+```
+
+Reports which patterns still match and which need re-derivation. The current patterns were verified against `steamclient64.dll` 10.77.20.88 (2026-06-24). `patterns.h` has a comment with the last verified version.

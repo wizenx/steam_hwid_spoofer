@@ -1,5 +1,7 @@
 #pragma once
 
+// Last verified against steamclient64.dll 10.77.20.88 (PE timestamp 0x6A3C67C9, 2026-06-24)
+// After a Steam update, run: python tools/verify_patterns.py
 namespace patterns
 {
 	inline constexpr char machine_guid_call[] = "E8 ? ? ? ? 0F B6 4D ? 84 C0"; // string: SOFTWARE\\Microsoft\\Cryptography
