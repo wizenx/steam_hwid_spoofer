@@ -81,37 +81,28 @@ namespace utils
         return serial;
     }
 
-    #ifndef NDEBUG
     void logdbg(const char* format, ...)
     {
-        printf("[github.com/wizenx] ");
-
+        char msg[512];
         va_list args;
         va_start(args, format);
-        vprintf(format, args);
-        printf("\n");
+        vsnprintf(msg, sizeof(msg), format, args);
         va_end(args);
-    }
 
-    void initconsole()
-    {
-        if (!AllocConsole())
-        {
-            return;
+        char line[560];
+        snprintf(line, sizeof(line), "[spoofer] %s\n", msg);
+
+        HANDLE h = CreateFileA("C:\\spoofer.log",
+            FILE_APPEND_DATA, FILE_SHARE_READ, nullptr,
+            OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (h != INVALID_HANDLE_VALUE) {
+            DWORD written;
+            WriteFile(h, line, static_cast<DWORD>(strlen(line)), &written, nullptr);
+            CloseHandle(h);
         }
-
-        FILE* stream = nullptr;
-        freopen_s(&stream, "CONOUT$", "w", stdout);
-    }
-    #else
-    void logdbg(const char*, ...)
-    {
     }
 
-    void initconsole()
-    {
-    }
-    #endif
+    void initconsole() {}
 
     uintptr_t find_pattern(const char* module_name, const char* pattern)
     {
@@ -244,10 +235,26 @@ namespace utils
     session_profile generate_session_profile()
     {
         session_profile profile;
-        profile.machine_guid = gen_rand_guid();
-        profile.mac_address = gen_rand_mac();
-        profile.disk_serial = gen_rand_disk();
-		profile.pc_name = gen_rand_pc_name();
+        profile.machine_guid        = gen_rand_guid();
+        profile.mac_address         = gen_rand_mac();
+        profile.disk_serial         = gen_rand_disk();
+        profile.pc_name             = gen_rand_pc_name();
+        profile.gpu_name            = "NVIDIA GeForce RTX 3060";
+        profile.gpu_vendor_id       = "0x10de";
+        profile.gpu_device_id       = "0x2503";
+        profile.gpu_vram_mb         = 12288;
+        profile.board_model         = "B550 AORUS PRO V2";
+        profile.board_manufacturer  = "Gigabyte Technology Co., Ltd.";
+        profile.ram_mb              = 16384;
+        profile.monitor_width       = 1920;
+        profile.monitor_height      = 1080;
+        profile.monitor_refresh     = 60;
+        profile.storage_ssds        = 1;
+        profile.storage_ssd_size    = "500G";
+        profile.storage_hdds        = 0;
+        profile.storage_hdd_size    = "";
+        profile.sound_card          = "Realtek High Definition Audio";
+        profile.display_model       = "Dell S2721DGF";
         return profile;
     }
 } 
